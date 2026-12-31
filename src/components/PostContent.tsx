@@ -2,7 +2,6 @@ import { formatDate } from "@/libs/date";
 import { marked } from "@/libs/marked";
 import type { PostDetailType } from "@/libs/microcms";
 import { BookmarkIcon, UpdateIcon } from "@radix-ui/react-icons";
-import Link from "next/link";
 import { parser } from "rich-editor-to-markdown-parser";
 import { Toc } from "./Toc";
 
@@ -32,13 +31,13 @@ export const PostContent: React.FC<Props> = (props) => {
 				<div className="flex gap-2">
 					{post.tags.map((tag) => (
 						<div key={tag.id} className="flex items-center">
-							<Link
+							<a
 								href={`/posts/tags/${tag.id}`}
 								className="flex items-center no-underline"
 							>
 								<BookmarkIcon />
 								{tag.name}
-							</Link>
+							</a>
 						</div>
 					))}
 				</div>

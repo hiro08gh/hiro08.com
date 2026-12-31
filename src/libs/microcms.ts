@@ -1,17 +1,10 @@
+import { getSecret } from "astro:env/server";
 import { createClient } from "microcms-js-sdk";
 import type { MicroCMSImage } from "microcms-js-sdk";
 
-type ArrayElementType<T> = T extends (infer U)[] ? U : T;
-
-export type TagDetailType = Awaited<ReturnType<typeof getTag>>;
-
+export type TagDetailType = Awaited<ReturnType<typeof getTags>>[number];
 export type PostDetailType = Awaited<ReturnType<typeof getPostDetail>>;
-
 export type AboutDetailType = Awaited<ReturnType<typeof getAbout>>;
-
-export type PostContentsType = ArrayElementType<
-	Awaited<ReturnType<typeof getPosts>>["contents"]
->;
 
 export type PostType = {
 	title: string;
@@ -35,8 +28,8 @@ export type AboutType = {
  *  Initialize microCMS client.
  */
 const client = createClient({
-	serviceDomain: process.env.SERVICE_DOMAIN || "",
-	apiKey: process.env.API_KEY || "",
+	serviceDomain: getSecret("SERVICE_DOMAIN") || "",
+	apiKey: getSecret("API_KEY") || "",
 });
 
 /*
@@ -48,18 +41,13 @@ export const getAbout = async () => {
 	});
 };
 
-export const getPosts = async ({
-	limit,
-	filters,
-}: { limit: number; filters?: string }) => {
-	return await client.getList<PostType>({
+export const getPosts = (filters?: string) =>
+	client.getAllContents<PostType>({
 		endpoint: "posts",
-		queries: {
-			limit,
-			filters,
-		},
+		queries: { filters },
 	});
-};
+
+export const getTags = () => client.getAllContents<TagType>({ endpoint: "tags" });
 
 export const getPostDetail = async ({
 	contentId,
@@ -71,12 +59,5 @@ export const getPostDetail = async ({
 		queries: {
 			draftKey: draftKey,
 		},
-	});
-};
-
-export const getTag = async (contentId: string) => {
-	return await client.getListDetail<TagType>({
-		endpoint: "tags",
-		contentId,
 	});
 };

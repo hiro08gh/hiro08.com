@@ -1,12 +1,9 @@
-import Image from "next/image";
-import Link from "next/link";
-
 export const Header: React.FC = () => {
 	return (
 		<header>
 			<div className="flex items-center justify-between mx-4 md:py-12 max-sm:py-4">
-				<Link href="/">
-					<Image
+				<a href="/">
+					<img
 						aria-hidden="true"
 						src="/icon.png"
 						alt=""
@@ -15,11 +12,11 @@ export const Header: React.FC = () => {
 						className="rounded-full"
 					/>
 					<span className="visually-hidden outline-none">ホーム</span>
-				</Link>
+				</a>
 				<nav>
-					<Link href="/" className="text-gray-950 mr-4">
+					<a href="/" className="text-gray-950 mr-4">
 						ホーム
-					</Link>
+					</a>
 				</nav>
 			</div>
 		</header>

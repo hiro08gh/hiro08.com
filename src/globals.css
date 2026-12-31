@@ -19,7 +19,7 @@
 body {
   background-color: #FFFFFF;
   color: #333333;
-  font-family: '"Noto Sans JP",-apple-system,blinkmacsystemfont,"Segoe UI","Hiragino Kaku Gothic ProN","BIZ UDPGothic",meiryo,sans-serif';
+  font-family: "Inter Variable", "Hiragino Kaku Gothic ProN", Meiryo, sans-serif;
   line-height: 1.8;
 }
 

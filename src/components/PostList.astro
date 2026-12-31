@@ -1,0 +1,33 @@
+---
+import { PostCard } from "./PostCard";
+import { getPosts } from "@/libs/microcms";
+import { getRssFeed } from "@/libs/rss";
+
+interface Props {
+	title: string;
+	tag?: string;
+	gap: string;
+}
+
+const { title, tag, gap } = Astro.props;
+const [posts, zenn] = await Promise.all([
+	getPosts(tag ? `tags[contains]${tag}` : undefined),
+	tag ? [] : getRssFeed("https://zenn.dev/hiro08gh/feed"),
+]);
+const articles = posts.map(({ id, title, publishedAt, description }) => ({
+	id, title, publishedAt: publishedAt ?? "", description, type: "Article",
+}));
+const items = tag ? articles : [...articles, ...zenn].sort(
+	(a, b) => Date.parse(b.publishedAt) - Date.parse(a.publishedAt),
+);
+---
+<div class:list={["mx-4 max-sm:py-4 flex flex-col", gap]}>
+	{items.length === 0 ? <p class="text-center">記事が存在しません</p> : (
+		<>
+			<h2>{title}</h2>
+			<div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-start">
+				{items.map(post => <PostCard post={post} />)}
+			</div>
+		</>
+	)}
+</div>

@@ -1,0 +1,15 @@
+---
+import Article from "@/components/Article.astro";
+import { getAbout, getPosts } from "@/libs/microcms";
+
+export async function getStaticPaths() {
+	const [posts, about] = await Promise.all([getPosts(), getAbout()]);
+	return posts.map(post => ({
+		params: { slug: post.id },
+		props: { post, about },
+	}));
+}
+
+const { post, about } = Astro.props;
+---
+<Article post={post} about={about} />

@@ -31,13 +31,15 @@ export const StructuredData: React.FC<Props> = ({ post, url }) => {
 			"@type": "WebPage",
 			"@id": url,
 		},
-		keywords: post.tags?.map(tag => tag.name).join(", "),
+		keywords: post.tags?.map((tag) => tag.name).join(", "),
 	};
 
 	return (
 		<script
 			type="application/ld+json"
-			dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
+			dangerouslySetInnerHTML={{
+				__html: JSON.stringify(structuredData).replace(/</g, "\\u003c"),
+			}}
 		/>
 	);
 };

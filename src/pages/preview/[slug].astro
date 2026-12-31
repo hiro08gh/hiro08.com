@@ -1,0 +1,17 @@
+---
+import Article from "@/components/Article.astro";
+import { getAbout, getPostDetail } from "@/libs/microcms";
+
+export const prerender = false;
+
+const draftKey = Astro.cookies.get("draftKey")?.value;
+if (!draftKey) return new Response("Unauthorized", { status: 401 });
+
+Astro.response.headers.set("Cache-Control", "private, no-store");
+Astro.response.headers.set("X-Robots-Tag", "noindex");
+const [post, about] = await Promise.all([
+	getPostDetail({ contentId: Astro.params.slug!, draftKey }),
+	getAbout(),
+]);
+---
+<Article post={post} about={about} preview />

@@ -1,0 +1,24 @@
+---
+import Layout from "@/layouts/Layout.astro";
+import { AuthorProfile } from "@/components/AuthorProfile";
+import { ClearButton } from "@/components/ClearButton";
+import { PostContent } from "@/components/PostContent";
+import { StructuredData } from "@/components/StructuredData";
+import type { AboutDetailType, PostDetailType } from "@/libs/microcms";
+
+interface Props {
+	post: PostDetailType;
+	about: AboutDetailType;
+	preview?: boolean;
+}
+
+const { post, about, preview } = Astro.props;
+---
+<Layout title={post.title} post={post}>
+	<StructuredData post={post} url={new URL(`/posts/${post.id}`, Astro.site).href} />
+	<div class="mx-4 max-sm:py-4">
+		{preview && <ClearButton />}
+		<PostContent post={post} />
+		<AuthorProfile about={about} />
+	</div>
+</Layout>

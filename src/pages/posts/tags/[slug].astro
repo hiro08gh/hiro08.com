@@ -1,0 +1,17 @@
+---
+import Layout from "@/layouts/Layout.astro";
+import PostList from "@/components/PostList.astro";
+import { getTags } from "@/libs/microcms";
+
+export async function getStaticPaths() {
+	return (await getTags()).map(tag => ({
+		params: { slug: tag.id },
+		props: { tag },
+	}));
+}
+
+const { tag } = Astro.props;
+---
+<Layout title={tag.name}>
+	<PostList title={`タグ：${tag.name}`} tag={tag.id} gap="gap-10" />
+</Layout>
