@@ -37,3 +37,14 @@ next-env.d.ts
 
 /.astro/
 /dist/
+
+/.wrangler/
+.dev.vars*
+.env
+
+worker-configuration.d.ts
+
+!.dev.vars.example
+!.env.example
+.cloudflare/
+node_modules/

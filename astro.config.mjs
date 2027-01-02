@@ -1,10 +1,10 @@
-import node from "@astrojs/node";
+import cloudflare from "@astrojs/cloudflare";
 import react from "@astrojs/react";
 import { defineConfig } from "astro/config";
 
 export default defineConfig({
 	site: "https://hiro08.com",
 	output: "static",
-	adapter: node({ mode: "standalone" }),
+	adapter: cloudflare({ imageService: "compile", prerenderEnvironment: "node" }),
 	integrations: [react()],
 });

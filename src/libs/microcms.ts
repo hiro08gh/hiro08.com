@@ -27,7 +27,7 @@ export type AboutType = {
 /*
  *  Initialize microCMS client.
  */
-const client = createClient({
+const getClient = () => createClient({
 	serviceDomain: getSecret("SERVICE_DOMAIN") || "",
 	apiKey: getSecret("API_KEY") || "",
 });
@@ -36,24 +36,24 @@ const client = createClient({
  * microCMS  domain logic.
  */
 export const getAbout = async () => {
-	return await client.getObject<AboutType>({
+	return await getClient().getObject<AboutType>({
 		endpoint: "about",
 	});
 };
 
 export const getPosts = (filters?: string) =>
-	client.getAllContents<PostType>({
+	getClient().getAllContents<PostType>({
 		endpoint: "posts",
 		queries: { filters },
 	});
 
-export const getTags = () => client.getAllContents<TagType>({ endpoint: "tags" });
+export const getTags = () => getClient().getAllContents<TagType>({ endpoint: "tags" });
 
 export const getPostDetail = async ({
 	contentId,
 	draftKey,
 }: { contentId: string; draftKey?: string }) => {
-	return await client.getListDetail<PostType>({
+	return await getClient().getListDetail<PostType>({
 		endpoint: "posts",
 		contentId,
 		queries: {
